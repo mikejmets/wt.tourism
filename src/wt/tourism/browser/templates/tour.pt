@@ -78,16 +78,11 @@
           <h2 i18n:translate="">Photos from the tour</h2>
           <div class="wt-tour-gallery">
             <a tal:repeat="photo photos"
+               tal:content="structure photo/tag"
                tal:attributes="
-                 href string:${photo/getURL}/@@images/image/huge;
+                 href photo/url;
                "
-            ><img loading="lazy"
-                   tal:define="
-                     scales photo/getObject/@@images;
-                     tag python: scales.tag('image', scale='preview', alt=photo.Description or photo.Title, css_class='wt-tour-photo');
-                   "
-                   tal:replace="structure tag"
-              /></a>
+            ></a>
           </div>
         </tal:photos>
 

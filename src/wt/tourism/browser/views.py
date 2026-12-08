@@ -66,13 +66,29 @@ class TourView(TourMixin, BrowserView):
         return text.output_relative_to(self.context) if text else ""
 
     def photos(self):
-        """The Images inside the tour, in folder order."""
-        return api.content.find(
+        """The Images inside the tour, in folder order, with a ready <img> tag."""
+        photos = []
+        for brain in api.content.find(
             context=self.context,
             depth=1,
             portal_type="Image",
             sort_on="getObjPositionInParent",
-        )
+        ):
+            obj = brain.getObject()
+            scales = obj.restrictedTraverse("@@images")
+            tag = scales.tag(
+                "image",
+                scale="preview",
+                alt=obj.Description() or obj.Title(),
+                css_class="wt-tour-photo",
+                loading="lazy",
+            )
+            if tag:
+                photos.append({
+                    "url": f"{obj.absolute_url()}/@@images/image/huge",
+                    "tag": tag,
+                })
+        return photos
 
     def whatsapp_url(self):
         number = re.sub(r"\D", "", self.settings.get("booking_whatsapp") or "")

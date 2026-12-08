@@ -49,7 +49,7 @@ class ITour(model.Schema):
     """Schema of the Tour content type."""
 
     summary = schema.Text(
-        title=_("Summary"),
+        title=_("Introduction"),
         description=_(
             "One or two sentences, shown on tour listings and at the top of the tour."
         ),
@@ -88,7 +88,7 @@ class ITour(model.Schema):
         required=False,
     )
 
-    directives.widget("highlights", TextLinesFieldWidget)
+    directives.widget("highlights", TextLinesFieldWidget, klass="form-control", rows=6)
     highlights = schema.List(
         title=_("Highlights"),
         description=_("One per line."),

@@ -43,7 +43,7 @@ restyles it with its own CSS.
 Until it is on PyPI, install a tagged release from GitHub:
 
 ```shell
-pip install "wt.tourism @ git+https://github.com/mikejmets/wt.tourism@1.0.0a2"
+pip install "wt.tourism @ git+https://github.com/mikejmets/wt.tourism@1.0.0a3"
 ```
 
 Then activate *WT Tourism* in Site Setup → Add-ons, or depend on `profile-wt.tourism:default` in

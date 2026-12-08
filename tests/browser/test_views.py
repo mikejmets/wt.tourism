@@ -1,7 +1,16 @@
 from plone import api
+from plone.app.testing import logout
+from plone.namedfile.file import NamedBlobImage
 from wt.tourism.browser.views import format_amount
 
+import base64
 import pytest
+
+
+# A 1x1 PNG, enough for Plone to make image scales.
+PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+)
 
 
 @pytest.fixture
@@ -72,6 +81,34 @@ class TestTourView:
         tour.pickup_note = "We collect you from Stellenbosch."
         view = tour.restrictedTraverse("@@view")
         assert view.pickup_note() == "We collect you from Stellenbosch."
+
+
+class TestTourPhotos:
+    @pytest.fixture
+    def published_tour(self, tours):
+        tour = tours["winelands-tour"]
+        with api.env.adopt_roles(["Manager"]):
+            api.content.transition(obj=tours, to_state="published")
+            api.content.transition(obj=tour, to_state="published")
+            api.content.create(
+                container=tour,
+                type="Image",
+                id="vines.png",
+                title="Vines",
+                description="Vineyards below the mountains",
+                image=NamedBlobImage(data=PNG, filename="vines.png"),
+            )
+        return tour
+
+    def test_gallery_for_anonymous(self, published_tour):
+        logout()
+        view = published_tour.restrictedTraverse("@@view")
+        photos = view.photos()
+        assert len(photos) == 1
+        assert photos[0]["url"].endswith("/vines.png/@@images/image/huge")
+        html = view()
+        assert "Photos from the tour" in html
+        assert 'alt="Vineyards below the mountains"' in html
 
 
 class TestTourListing:
