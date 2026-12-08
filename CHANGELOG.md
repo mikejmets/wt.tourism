@@ -9,6 +9,12 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a2 (2026-12-08)
+
+### Bug fixes:
+
+- Show tours in the navigation (added to the displayed types).
+
 ## 1.0.0a1 (2026-12-08)
 
 ### New features:

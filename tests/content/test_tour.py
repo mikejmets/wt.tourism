@@ -33,6 +33,9 @@ class TestTourType:
         assert "plone.leadimage" in fti.behaviors
         assert "plone.richtext" in fti.behaviors
 
+    def test_shown_in_navigation(self, portal):
+        assert "Tour" in api.portal.get_registry_record("plone.displayed_types")
+
     def test_create(self, tour):
         assert ITour.providedBy(tour)
         assert tour.getId() == "cape-peninsula-tour"

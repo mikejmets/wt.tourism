@@ -15,6 +15,18 @@
     <value key="depends">plone</value>
   </records>
 
+  <!-- Show tours in the navigation (menus, dropdowns, navigation portlet). -->
+  <records interface="plone.base.interfaces.controlpanel.INavigationSchema"
+           prefix="plone"
+           purge="false"
+  >
+    <value key="displayed_types"
+           purge="false"
+    >
+      <element>Tour</element>
+    </value>
+  </records>
+
   <!-- -*- extra stuff goes here -*- -->
 
 </registry>
