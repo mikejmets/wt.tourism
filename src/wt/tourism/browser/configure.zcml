@@ -1,0 +1,45 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    i18n_domain="wt.tourism"
+    >
+
+  <browser:page
+      name="view"
+      for="wt.tourism.content.tour.ITour"
+      class=".views.TourView"
+      template="templates/tour.pt"
+      permission="zope2.View"
+      layer="wt.tourism.interfaces.IBrowserLayer"
+      />
+
+  <browser:page
+      name="tour_listing"
+      for="Products.CMFCore.interfaces.IFolderish"
+      class=".views.TourListingView"
+      template="templates/tour_listing.pt"
+      permission="zope2.View"
+      layer="wt.tourism.interfaces.IBrowserLayer"
+      menu="plone_displayviews"
+      title="Tour listing"
+      />
+
+  <browser:page
+      name="tour_listing"
+      for="plone.app.contenttypes.interfaces.ICollection"
+      class=".views.TourListingView"
+      template="templates/tour_listing.pt"
+      permission="zope2.View"
+      layer="wt.tourism.interfaces.IBrowserLayer"
+      menu="plone_displayviews"
+      title="Tour listing"
+      />
+
+  <plone:static
+      directory="static"
+      name="wt.tourism"
+      type="plone"
+      />
+
+</configure>

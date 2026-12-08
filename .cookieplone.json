@@ -1,0 +1,12 @@
+{
+    "title": "WT Tourism",
+    "description": "Content types for tourism sites: tours to start with. Non client-specific code from WebTide.",
+    "author": "WebTide",
+    "email": "mike@webtide.co.za",
+    "github_organization": "mikejmets",
+    "python_package_name": "wt.tourism",
+    "feature_headless": "false",
+    "initialize_ci": "true",
+    "initialize_documentation": "false",
+    "__template__": "backend_addon"
+}

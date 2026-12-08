@@ -1,0 +1,140 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      lang="en"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="wt.tourism"
+>
+  <body>
+    <metal:content-core fill-slot="content-core">
+      <div class="wt-tour"
+           tal:define="
+             prices view/prices;
+             pickup view/pickup_note;
+             photos view/photos;
+           "
+      >
+
+        <p class="lead wt-tour-summary"
+           tal:condition="context/summary"
+           tal:content="context/summary"
+        >Summary</p>
+
+        <table class="table wt-tour-facts"
+               tal:condition="python: context.duration or context.start_time or prices or pickup"
+        >
+          <tbody>
+            <tr tal:condition="context/duration">
+              <th i18n:translate="">Duration</th>
+              <td tal:content="context/duration">Full day</td>
+            </tr>
+            <tr tal:condition="context/start_time">
+              <th i18n:translate="">Start</th>
+              <td tal:content="context/start_time">8:30 am</td>
+            </tr>
+            <tr tal:condition="prices">
+              <th i18n:translate="">Price</th>
+              <td>
+                <ul class="list-unstyled mb-0">
+                  <li tal:repeat="p prices"><tal:label content="p/label">Full day</tal:label>:
+                    <span i18n:translate="">from</span>
+                    <strong tal:content="p/price">R2 200</strong>
+                    <tal:suffix content="p/suffix">pp</tal:suffix></li>
+                </ul>
+              </td>
+            </tr>
+            <tr tal:condition="pickup">
+              <th i18n:translate="">Pickup</th>
+              <td tal:content="pickup">Free pickup</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="wt-tour-price-note"
+           tal:condition="context/price_note"
+        ><em tal:content="context/price_note">Entrance fees not included.</em></p>
+
+        <tal:highlights condition="context/highlights">
+          <h2 i18n:translate="">Highlights</h2>
+          <ul class="wt-tour-highlights">
+            <li tal:repeat="h context/highlights"
+                tal:content="h"
+            >Highlight</li>
+          </ul>
+        </tal:highlights>
+
+        <div class="wt-tour-text"
+             tal:define="
+               text view/text;
+             "
+             tal:condition="text"
+        >
+          <h2 i18n:translate="">About this tour</h2>
+          <div tal:replace="structure text"></div>
+        </div>
+
+        <tal:photos condition="photos">
+          <h2 i18n:translate="">Photos from the tour</h2>
+          <div class="wt-tour-gallery">
+            <a tal:repeat="photo photos"
+               tal:attributes="
+                 href string:${photo/getURL}/@@images/image/huge;
+               "
+            ><img loading="lazy"
+                   tal:define="
+                     scales photo/getObject/@@images;
+                     tag python: scales.tag('image', scale='preview', alt=photo.Description or photo.Title, css_class='wt-tour-photo');
+                   "
+                   tal:replace="structure tag"
+              /></a>
+          </div>
+        </tal:photos>
+
+        <tal:faqs condition="context/faqs">
+          <h2 i18n:translate="">Questions</h2>
+          <dl class="wt-tour-faqs">
+            <tal:faq repeat="f context/faqs">
+              <dt tal:content="f/question">Question</dt>
+              <dd tal:content="f/answer">Answer</dd>
+            </tal:faq>
+          </dl>
+        </tal:faqs>
+
+        <div class="wt-tour-booking"
+             tal:condition="view/show_booking"
+        >
+          <h2 i18n:translate="">Book this tour</h2>
+          <p>
+            <a class="btn btn-primary"
+               tal:define="
+                 url view/whatsapp_url;
+               "
+               tal:condition="url"
+               tal:attributes="
+                 href url;
+               "
+               i18n:translate=""
+            >Book on WhatsApp</a>
+            <a class="btn btn-outline-primary"
+               tal:define="
+                 url view/availability_url;
+               "
+               tal:condition="url"
+               tal:attributes="
+                 href url;
+               "
+               i18n:translate=""
+            >Check availability</a>
+          </p>
+          <p tal:define="
+               lines view/booking_lines;
+             "
+             tal:condition="lines"
+          ><tal:line repeat="line lines"><tal:text content="line">Call us</tal:text><br tal:condition="not:repeat/line/end" /></tal:line></p>
+        </div>
+
+      </div>
+    </metal:content-core>
+  </body>
+</html>

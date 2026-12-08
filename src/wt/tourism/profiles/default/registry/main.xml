@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<registry xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+          i18n:domain="wt.tourism"
+>
+
+  <records interface="wt.tourism.interfaces.ITourismSettings"
+           prefix="wt.tourism"
+  />
+
+  <records interface="Products.CMFPlone.interfaces.IBundleRegistry"
+           prefix="plone.bundles/wt-tourism"
+  >
+    <value key="enabled">True</value>
+    <value key="csscompilation">++plone++wt.tourism/tourism.css</value>
+    <value key="depends">plone</value>
+  </records>
+
+  <!-- -*- extra stuff goes here -*- -->
+
+</registry>

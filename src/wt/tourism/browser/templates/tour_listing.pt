@@ -1,0 +1,59 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      lang="en"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="wt.tourism"
+>
+  <body>
+    <metal:content-core fill-slot="content-core">
+      <div tal:define="
+             text view/text;
+           "
+           tal:condition="text"
+           tal:content="structure text"
+      ></div>
+      <div class="wt-tour-cards"
+           tal:define="
+             tours view/tours;
+           "
+      >
+        <p tal:condition="not:tours"
+           i18n:translate=""
+        >There are no tours here yet.</p>
+        <article class="wt-tour-card"
+                 tal:repeat="tour tours"
+        >
+          <a tal:condition="tour/has_image"
+             tal:attributes="
+               href tour/url;
+             "
+          ><img tal:define="
+                   scales tour/obj/@@images;
+                   tag python: scales.tag('image', scale='preview', alt=tour['image_caption'], css_class='wt-tour-card-image');
+                 "
+                 tal:replace="structure tag"
+            /></a>
+          <div class="wt-tour-card-body">
+            <h2 class="wt-tour-card-title"><a tal:content="tour/title"
+                 tal:attributes="
+                   href tour/url;
+                 "
+              >Tour</a></h2>
+            <p tal:condition="tour/summary"
+               tal:content="tour/summary"
+            >Summary</p>
+            <p class="wt-tour-card-meta"
+               tal:condition="python: tour['from_price'] or tour['duration']"
+            ><tal:price condition="tour/from_price"><span i18n:translate="">From</span>
+                <tal:p content="tour/from_price">R2 200</tal:p>
+                <tal:s content="tour/suffix">pp</tal:s></tal:price><tal:sep condition="python: tour['from_price'] and tour['duration']">
+                &middot;
+              </tal:sep><tal:d content="tour/duration">Full day</tal:d></p>
+          </div>
+        </article>
+      </div>
+    </metal:content-core>
+  </body>
+</html>
