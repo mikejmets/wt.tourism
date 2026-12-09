@@ -59,3 +59,23 @@ class ITourismSettings(Interface):
         required=False,
         default="",
     )
+    contact_page = schema.TextLine(
+        title=_("Contact page"),
+        description=_(
+            "Path of the page that shows the contact form, e.g. /contact. Give that "
+            'page the display "Contact page with form". Plone\'s contact form '
+            "(/contact-info) then sends visitors there. Empty: the form stays at "
+            "/contact-info."
+        ),
+        required=False,
+        default="",
+    )
+    enquiry_email = schema.TextLine(
+        title=_("Send enquiries to"),
+        description=_(
+            "E-mail address(es) the contact form sends to, separated by commas. "
+            "Empty: the site's e-mail address (Site Setup → Mail)."
+        ),
+        required=False,
+        default="",
+    )

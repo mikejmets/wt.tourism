@@ -31,8 +31,14 @@ Add-on for Plone 6 Classic UI sites that sell tours. Nothing in it is specific t
 - **Tour page** showing the facts table, highlights, text, gallery, questions and a booking box.
 - **Tour listing** display for folders and collections (Display menu → Tour listing): cards with
   the lead image, summary, lowest price and duration.
+- **Contact form**: replaces Plone's `/contact-info` with one form that also asks for phone or
+  WhatsApp, tour, preferred date, adults, children and pickup address. A tour's "Send an enquiry"
+  button opens it with that tour chosen. Give a page the display *Contact page with form* to show
+  its text (phone numbers, WhatsApp links) above the form, and name that page in Tourism settings:
+  `/contact-info` then redirects there. Mail goes through the site's mail settings.
 - **Tourism settings** control panel (Site Setup): currency symbol, price suffix, default pickup
-  note, WhatsApp booking number and message, booking text and the availability page link.
+  note, WhatsApp booking number and message, booking text, the availability page link, the
+  contact page and where enquiries are sent.
 - Tours are versioned, and the *Add Tour* permission is granted to Contributors.
 
 Styling is neutral (`++plone++wt.tourism/tourism.css`, using Bootstrap variables), so each site

@@ -12,4 +12,8 @@
   <object meta_type="Dexterity FTI"
           name="Collection"
   />
+  <!-- Adds the Contact page with form view to pages. -->
+  <object meta_type="Dexterity FTI"
+          name="Document"
+  />
 </object>

@@ -71,10 +71,12 @@ class TestTourView:
         )
         assert view.booking_lines() == ["Call +27 68 956 5342", "or email us"]
 
-    def test_no_booking_box_without_settings(self, tours):
-        view = tours["winelands-tour"].restrictedTraverse("@@view")
-        assert view.show_booking() is False
-        assert "Book this tour" not in view()
+    def test_booking_box_without_settings(self, tours):
+        tour = tours["winelands-tour"]
+        html = tour.restrictedTraverse("@@view")()
+        assert "Book on WhatsApp" not in html
+        assert "Check availability" not in html
+        assert f"contact-info?form.widgets.tour={tour.UID()}" in html
 
     def test_own_pickup_note_wins(self, tours, configured):
         tour = tours["winelands-tour"]

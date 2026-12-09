@@ -101,17 +101,19 @@ class TourView(TourMixin, BrowserView):
             f"?text={quote(message)}" if message else ""
         )
 
+    def enquiry_url(self):
+        """The contact form, with this tour chosen."""
+        portal_url = api.portal.get().absolute_url()
+        return (
+            f"{portal_url}/contact-info?form.widgets.tour={self.context.UID()}#enquiry"
+        )
+
     def availability_url(self):
         return self.settings.get("availability_url") or ""
 
     def booking_lines(self):
         text = self.settings.get("booking_text") or ""
         return [line for line in text.splitlines() if line.strip()]
-
-    def show_booking(self):
-        return bool(
-            self.whatsapp_url() or self.availability_url() or self.booking_lines()
-        )
 
 
 class TourListingView(TourMixin, BrowserView):

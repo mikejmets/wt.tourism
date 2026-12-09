@@ -1,0 +1,59 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/@@main_template/macros/master"
+      xml:lang="en"
+      i18n:domain="wt.tourism"
+>
+
+  <body>
+    <metal:main fill-slot="main"
+                tal:define="
+                  is_page python:bool(view.page_text() or context.portal_type != 'Plone Site');
+                  mailhost_is_configured view/mailhost_is_configured;
+                "
+    >
+
+      <h1 class="documentFirstHeading"
+          tal:condition="is_page"
+          tal:content="context/Title"
+      >Contact us</h1>
+      <h1 class="documentFirstHeading"
+          tal:condition="not:is_page"
+          i18n:translate=""
+      >Contact us</h1>
+
+      <p class="documentDescription"
+         tal:define="
+           description python:context.Description() if is_page else '';
+         "
+         tal:condition="description"
+         tal:content="description"
+      ></p>
+
+      <div class="wt-contact-text"
+           tal:define="
+             text view/page_text;
+           "
+           tal:condition="text"
+           tal:content="structure text"
+      ></div>
+
+      <div class="wt-contact-form"
+           id="enquiry"
+      >
+        <tal:sent condition="view/success">
+          <h2 i18n:translate="">Thank you</h2>
+          <p i18n:translate="">We have your message and will be in touch soon.</p>
+        </tal:sent>
+
+        <tal:form condition="python: mailhost_is_configured and not view.success">
+          <h2 i18n:translate="">Send us a message</h2>
+          <metal:block use-macro="context/@@ploneform-macros/titlelessform" />
+        </tal:form>
+      </div>
+
+    </metal:main>
+  </body>
+</html>

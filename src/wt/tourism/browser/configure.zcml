@@ -36,6 +36,25 @@
       title="Tour listing"
       />
 
+  <!-- The one contact form: replaces Plone's, and is a display for pages. -->
+  <browser:page
+      name="contact-info"
+      for="*"
+      class=".contact.TourEnquiryForm"
+      permission="zope.Public"
+      layer="wt.tourism.interfaces.IBrowserLayer"
+      />
+
+  <browser:page
+      name="contact_view"
+      for="plone.app.contenttypes.interfaces.IDocument"
+      class=".contact.TourEnquiryForm"
+      permission="zope2.View"
+      layer="wt.tourism.interfaces.IBrowserLayer"
+      menu="plone_displayviews"
+      title="Contact page with form"
+      />
+
   <plone:static
       directory="static"
       name="wt.tourism"

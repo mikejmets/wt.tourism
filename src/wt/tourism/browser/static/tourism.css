@@ -14,3 +14,7 @@
 .wt-tour-card-title { font-size: 1.2rem; margin: 0 0 .4rem; }
 .wt-tour-card-body p { font-size: .95rem; margin-bottom: .8rem; }
 .wt-tour-card-meta { font-weight: 600; }
+
+/* Contact form */
+.wt-contact-form { margin-top: 2rem; max-width: 40rem; }
+#formfield-form-widgets-website { position: absolute; left: -10000px; height: 1px; overflow: hidden; }

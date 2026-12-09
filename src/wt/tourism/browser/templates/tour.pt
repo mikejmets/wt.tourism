@@ -96,9 +96,7 @@
           </dl>
         </tal:faqs>
 
-        <div class="wt-tour-booking"
-             tal:condition="view/show_booking"
-        >
+        <div class="wt-tour-booking">
           <h2 i18n:translate="">Book this tour</h2>
           <p>
             <a class="btn btn-primary"
@@ -111,6 +109,12 @@
                "
                i18n:translate=""
             >Book on WhatsApp</a>
+            <a class="btn btn-outline-primary"
+               tal:attributes="
+                 href view/enquiry_url;
+               "
+               i18n:translate=""
+            >Send an enquiry</a>
             <a class="btn btn-outline-primary"
                tal:define="
                  url view/availability_url;
